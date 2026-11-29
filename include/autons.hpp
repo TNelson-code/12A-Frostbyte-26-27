@@ -3,6 +3,7 @@
 void default_constants();
 
 void loader_1_odom();
+void loader_2_odom();
 void nonloader_1_odom();
 void skills_1_odom();
 
