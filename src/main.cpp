@@ -46,12 +46,10 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      {"Nonloader 2 Odom\n\nNonloader auto 2 with odom", nonloader_2_odom},
-
-      {"Loader 1 Odom\n\nLoader auto 1 with odom", loader_1_odom},
-      {"Loader 2 Odom\n\nLoader auto 2 with odom", loader_2_odom},
-      {"Nonloader 1 Odom\n\nNonloader auto 1 with odom", nonloader_1_odom},
-      {"Nonloader 2 Odom\n\nNonloader auto 2 with odom", nonloader_2_odom},
+      {"Loader 1 Odom\n\nLoader auto w/ 2 diagonal cups", loader_1_odom},
+      {"Loader 2 Odom\n\nLoader auto against wall", loader_2_odom},
+      {"Nonloader 1 Odom\n\nNonloader auto w/ 2 diagonal cups", nonloader_1_odom},
+      {"Nonloader 2 Odom\n\nNonloader auto against wall", nonloader_2_odom},
       {"Skills 1 Odom\n\nSkills auto 1 with odom", skills_1_odom},
 
       {"Nonloader 2\n\nNonloader auto 2", nonloader_2},

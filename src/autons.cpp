@@ -50,30 +50,29 @@ void default_constants() {
 
 void skills_1_odom(){
   //Set starting angle + close claw
-  chassis.pid_angle_behavior_set(ez::shortest);
   chassis.drive_angle_set(180_deg);
   chassis.odom_xyt_set(72_in, 8_in, 180_deg);
   ClawContract(true);
 
   //Push into toggle twice
-  // chassis.pid_odom_set({{72_in, 14_in}, rev, 127}, true);
-  // chassis.pid_wait_quick();
+  chassis.pid_drive_set(-3_in, 127);
+  chassis.pid_wait_quick_chain();
   chassis.pid_odom_set({{72_in, 5_in}, fwd, 127}, false);
-  pros::delay(600);
-  chassis.pid_odom_set({{72_in, 12_in}, rev, 127}, true);
+  pros::delay(700);
+  chassis.pid_odom_set({{72_in, 11_in}, rev, 127}, true);
   chassis.pid_wait_quick();
-  chassis.pid_odom_set({{72_in, 6_in}, fwd, 127}, false);
-  pros::delay(600);
-  chassis.odom_xyt_set(72_in, 8_in, 180_deg);
+  chassis.pid_odom_set({{72_in, 4_in}, fwd, 127}, false);
+  pros::delay(700);
+  chassis.odom_xyt_set(72_in, 8.5_in, 180_deg);
 
   //Move away from toggle
-  chassis.pid_odom_set({{72_in, 28_in}, rev, 127}, true);
+  chassis.pid_odom_set({{72_in, 27_in}, rev, 127}, true);
   CascadeMoveRelative(-100,127);
   ClawArmMoveTo(CLAW_ARM_LOW);
   chassis.pid_wait();
 
   //Turn towards goal and score preload
-  chassis.pid_odom_set({{90_in, 24_in, 90_deg}, fwd, 110}, true);
+  chassis.pid_odom_set({{89_in, 23.5_in, 90_deg}, fwd, 110}, true);
   chassis.pid_wait_quick();
   CascadeMoveRelative(90,127);
   chassis.pid_drive_set(-1_in, 100);
@@ -86,11 +85,11 @@ void skills_1_odom(){
   //Move away to second cup and clamp it
   chassis.pid_drive_set(-4_in, 127);
   chassis.pid_wait_quick_chain();
-  chassis.pid_odom_set({{72_in, 24_in}, rev, 127}, true);
+  chassis.pid_odom_set({{72.5_in, 23.5_in}, rev, 90}, true); //was 24.0 //was 23.75 //was 72
   chassis.pid_wait_quick_chain();
-  chassis.pid_odom_set({{87_in, 39.75_in}, fwd, 110}, true);
+  chassis.pid_odom_set({{87.5_in, 39.25_in}, fwd, 70}, true); //was 39.75 //was 39.5 //was 87
   chassis.pid_wait_quick();
-  chassis.pid_drive_set(5.5_in, 40);
+  chassis.pid_drive_set(6.5_in, 40);
   chassis.pid_wait();
   ClawContract(true);
   pros::delay(100);
@@ -113,7 +112,7 @@ void skills_1_odom(){
   chassis.pid_odom_set({{110.2_in, 28_in}, fwd, 110}, true);
   chassis.pid_wait();
   pros::delay(100);
-  chassis.pid_drive_set(5.5_in, 30);
+  chassis.pid_drive_set(6.75_in, 30); //was 5.5
   chassis.pid_wait();
   ClawContract(true);
   pros::delay(100);
@@ -141,7 +140,7 @@ void skills_1_odom(){
   pros::delay(1000); 
   chassis.pid_drive_set(-4_in, 40);
   pros::delay(500); 
-  chassis.odom_xyt_set(138_in, 30_in, 270_deg);
+  chassis.odom_xyt_set(138_in, 32_in, 270_deg);
 
   //Move to line up with match loader
   chassis.pid_swing_set(ez::RIGHT_SWING, 175_deg, 120, -20);
@@ -150,9 +149,10 @@ void skills_1_odom(){
   //Drive into match loader and clamp cup
   chassis.pid_odom_set({{134.0_in, 11_in}, fwd, 110}, true);
   chassis.pid_wait();
-  chassis.pid_odom_set({{134.5_in, 7.25_in}, fwd, 110}, true);
+  chassis.pid_odom_set({{134.5_in, 6.95_in}, fwd, 110}, true);
   chassis.pid_wait_quick();
   ClawContract(true);
+  chassis.odom_y_set(8_in); 
 
   //Move and score 1st match load cup
   chassis.pid_odom_set({{133_in, 20_in}, rev, 110}, true);
@@ -160,19 +160,19 @@ void skills_1_odom(){
   CascadeMoveRelative(-1800, 127);
   chassis.pid_wait_quick();
   pros::delay(1500); 
-  chassis.pid_odom_set({{109_in, 18_in}, fwd, 80}, true);
+  chassis.pid_odom_set({{108_in, 18_in}, fwd, 80}, true); //was 109
   chassis.pid_wait_quick();
   CascadeMoveRelative(-200, 127);
   pros::delay(1100); 
-  CascadeMoveRelative(250, 127);
+  CascadeMoveRelative(450, 127);
   pros::delay(900); 
   ClawContract(false);
   pros::delay(250); 
   chassis.odom_xyt_set(106_in, 24_in, 270_deg);
 
   //Back up and align with wall
-  CascadeMoveRelative(950, 127);
-  chassis.pid_odom_set({{131_in, 24_in}, rev, 110}, true);
+  CascadeMoveRelative(800, 127);
+  chassis.pid_odom_set({{131_in, 22_in}, rev, 110}, true);
   chassis.pid_wait();
   chassis.pid_drive_set(-8_in, 80);
   pros::delay(1000); 
@@ -191,6 +191,7 @@ void skills_1_odom(){
   chassis.pid_wait_quick();
   pros::delay(200); 
   ClawContract(true);
+  chassis.odom_y_set(8_in); 
 
   //Move and score 2nd match load cup
   chassis.pid_odom_set({{133_in, 20_in}, rev, 110}, true);
@@ -201,7 +202,7 @@ void skills_1_odom(){
   ClawTilt(true);
   chassis.pid_wait_quick();
   pros::delay(1000); 
-  chassis.pid_odom_set({{109_in, 18_in}, fwd, 80}, true);
+  chassis.pid_odom_set({{109_in, 19.5_in}, fwd, 80}, true);
   chassis.pid_wait_quick();
   pros::delay(700); 
   CascadeMoveRelative(550, 127);
@@ -212,7 +213,7 @@ void skills_1_odom(){
 
   //Back up and align with wall
   CascadeMoveRelative(750, 127);
-  chassis.pid_odom_set({{131_in, 24_in}, rev, 110}, true);
+  chassis.pid_odom_set({{131_in, 23.5_in}, rev, 110}, true);
   chassis.pid_wait();
   ClawArmMoveTo(CLAW_ARM_LOW);
   ClawTilt(false);
@@ -233,9 +234,10 @@ void skills_1_odom(){
   chassis.pid_wait_quick();
   pros::delay(200); 
   ClawContract(true);
+  chassis.odom_y_set(8_in); 
 
   //Move and score 3rd match load cup
-  chassis.pid_odom_set({{133_in, 18.5_in}, rev, 110}, true);
+  chassis.pid_odom_set({{133_in, 19.5_in}, rev, 110}, true);
   pros::delay(200); 
   CascadeMoveRelative(-1650, 127);
   ClawArmMoveTo(CLAW_ARM_HIGH);
@@ -243,11 +245,11 @@ void skills_1_odom(){
   ClawTilt(true);
   chassis.pid_wait_quick();
   pros::delay(1000); 
-  chassis.pid_odom_set({{109_in, 16.5_in}, fwd, 80}, true);
+  chassis.pid_odom_set({{109_in, 19.0_in}, fwd, 80}, true);
   chassis.pid_wait_quick();
   pros::delay(900); 
-  CascadeMoveRelative(500, 127);
-  pros::delay(500); 
+  CascadeMoveRelative(500, 90);
+  pros::delay(800); 
   ClawContract(false);
   pros::delay(250); 
   // chassis.odom_xyt_set(106_in, 24_in, 270_deg);
@@ -349,13 +351,15 @@ void loader_2_odom(){
   ClawContract(true);
 
   //Push into toggle twice
+  chassis.pid_drive_set(-3_in, 127);
+  chassis.pid_wait_quick_chain();
   chassis.pid_odom_set({{72_in, 5_in}, fwd, 127}, false);
-  pros::delay(600);
-  chassis.pid_odom_set({{72_in, 12_in}, rev, 127}, true);
+  pros::delay(700);
+  chassis.pid_odom_set({{72_in, 11_in}, rev, 127}, true);
   chassis.pid_wait_quick();
-  chassis.pid_odom_set({{72_in, 6_in}, fwd, 127}, false);
-  pros::delay(600);
-  chassis.odom_xyt_set(72_in, 8_in, 180_deg);
+  chassis.pid_odom_set({{72_in, 4_in}, fwd, 127}, false);
+  pros::delay(700);
+  chassis.odom_xyt_set(72_in, 8.5_in, 180_deg);
 
   //Move away from toggle
   chassis.pid_odom_set({{72_in, 28_in}, rev, 127}, true);
@@ -377,7 +381,7 @@ void loader_2_odom(){
   //Move away to 1st wall cup and clamp it
   chassis.pid_odom_set({{72_in, 20_in}, rev, 110}, true);
   chassis.pid_wait_quick_chain();
-  chassis.pid_odom_set({{84_in, 18_in}, fwd, 110}, true);
+  chassis.pid_odom_set({{82.75_in, 18_in}, fwd, 110}, true);
   chassis.pid_wait_quick_chain();
   chassis.pid_swing_set(ez::LEFT_SWING, 168_deg, 105, 8);
   pros::delay(525);
@@ -387,9 +391,9 @@ void loader_2_odom(){
   clawArm.move_relative(-9, 50);
 
   //Pull back and score on alliance goal
-  chassis.pid_odom_set({{72_in, 16_in}, rev, 110}, true);
+  chassis.pid_odom_set({{72_in, 17.5_in}, rev, 110}, true);
   chassis.pid_wait_quick_chain();
-  chassis.pid_odom_set({{90_in, 22.0_in, 86_deg}, fwd, 110}, true);
+  chassis.pid_odom_set({{90_in, 22.5_in, 86_deg}, fwd, 110}, true);
   pros::delay(1100);
   CascadeMoveRelative(300, 127);
   pros::delay(350); 
@@ -399,12 +403,12 @@ void loader_2_odom(){
   chassis.odom_xyt_set(90_in, 24_in, 90_deg);
 
   //Move away from alliance goal and line up for 2nd wall cup
-  chassis.pid_odom_set({{75_in, 20_in}, rev, 110}, true);
+  chassis.pid_odom_set({{75_in, 20.25_in}, rev, 110}, true);
   chassis.pid_wait_quick_chain();
   CascadeMoveRelative(200, 127);
   chassis.pid_turn_set(-110_deg, 110);
   chassis.pid_wait();
-  chassis.pid_odom_set({{64_in, 16_in}, fwd, 110}, true);
+  chassis.pid_odom_set({{64_in, 15.75_in}, fwd, 110}, true);
   chassis.pid_wait();
 
   //Swing into 2nd wall cup and clamp it
@@ -417,7 +421,7 @@ void loader_2_odom(){
   //Pull back and score on neutral goal
   chassis.pid_odom_set({{75_in, 22_in}, rev, 127}, true);
   chassis.pid_wait_quick_chain();
-  chassis.pid_odom_set({{46_in, 23.0_in, -86_deg}, fwd, 80}, true);
+  chassis.pid_odom_set({{47_in, 23.0_in, -86_deg}, fwd, 80}, true);
   pros::delay(1200);
   CascadeMoveRelative(250, 127); 
   chassis.pid_wait_quick_chain();
@@ -487,7 +491,7 @@ void nonloader_1_odom(){
   CascadeMoveRelative(200, 127);
   chassis.pid_odom_set({{32.5_in, 28_in}, fwd, 127}, true);
   chassis.pid_wait();
-  chassis.pid_drive_set(2.95_in, 30);
+  chassis.pid_drive_set(5.0_in, 30);
   chassis.pid_wait();
   ClawContract(true);
   pros::delay(100);
@@ -542,7 +546,7 @@ void nonloader_2_odom(){
   chassis.pid_odom_set({{64_in, 16.0_in}, fwd, 110}, true);
   chassis.pid_wait_quick_chain();
   chassis.pid_swing_set(ez::RIGHT_SWING, 192_deg, 105, 8);
-  pros::delay(550);
+  pros::delay(600);
   ClawContract(true);
   pros::delay(150);
   CascadeMoveRelative(-500, 127);
